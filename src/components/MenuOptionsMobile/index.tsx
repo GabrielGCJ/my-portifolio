@@ -74,9 +74,9 @@ export const MenuOptionsMobile = () => {
           <a href="#whoAmI" onClick={changeInitial}>
             <h2>{language === "portuguese" ? "Sobre mim" : "About me"}</h2>
           </a>
-          <h2>
-            {language === "portuguese" ? "O que eu faço" : "What do I do"}
-          </h2>
+          <a href="#whatDoIDo" onClick={changeInitial}>
+            <h2>{language === "portuguese" ? "O que eu faço" : "What do I do"}</h2>
+          </a>
 
           <h2>{language === "portuguese" ? "Educação" : "Education"}</h2>
           <XCircle onClick={changeInitial} size={33} weight="bold" />

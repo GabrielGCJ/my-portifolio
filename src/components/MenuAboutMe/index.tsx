@@ -12,7 +12,9 @@ export const MenuAboutMe = () => {
         </a>
       </button>
       <button>
+        <a href="#whatDoIDo">
         {language === "portuguese" ? "O que eu faço" : "What do I do"}
+        </a>
       </button>
       <button>{language === "portuguese" ? "Educação" : "Education"}</button>
     </MenuMenuAboutMeContainer>
