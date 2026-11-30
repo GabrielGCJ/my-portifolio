@@ -15,8 +15,7 @@ export function HomePage() {
   return (
     <HomeContainer>
       <section id="home">
-
-      <PresentationComponent />
+        <PresentationComponent />
       </section>
       <LateralMenu />
       {menuMobileOptions === true && widthScreen <= larguraLimite ? (
@@ -24,7 +23,9 @@ export function HomePage() {
       ) : null}
       <section id="whoAmI">
         <WhoAmI />
-        <WhatDoIDo/>
+      </section>
+      <section id="whatDoIDo">
+        <WhatDoIDo />
       </section>
       <section id="projects">
         <SliderComponent />
