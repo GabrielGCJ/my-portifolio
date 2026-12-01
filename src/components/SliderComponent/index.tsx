@@ -32,6 +32,16 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "FinanceFlow",
+    category: "Aplicação web · Finanças pessoais",
+    image: "/projects/finance-flow.svg",
+    imageAlt: "Painel financeiro FinanceFlow com resumo de receitas, despesas e gráficos",
+    descriptionPt: "Aplicação para organizar as finanças pessoais em um só lugar. Reúne dashboard, gestão de receitas e despesas, categorias, orçamentos e relatórios com comparativos por período, gráficos e detalhamento de movimentações.",
+    descriptionEn: "An application for managing personal finances in one place. It brings together a dashboard, income and expense management, categories, budgets, and reports with period comparisons, charts, and transaction details.",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts", "date-fns", "Zod", "React Hook Form", "React Router", "Vitest"],
+    repository: "https://github.com/GabrielGCJ/finance-flow",
+  },
+  {
     name: "Don Burguer",
     category: "E-commerce · Gastronomia",
     image: "/projects/don-burguer.jpg",
