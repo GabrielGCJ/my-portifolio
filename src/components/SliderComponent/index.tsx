@@ -1,8 +1,8 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, A11y } from "swiper/modules";
-import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css";
+import { CaretLeft, CaretRight } from "phosphor-react";
 
 import {
   ProjectCard,
@@ -14,6 +14,7 @@ import {
   SliderComponentContainer,
   SliderAndTextComponent,
   SliderComponentGlobalContainer,
+  SliderControls,
 } from "./styles";
 import { usePortfolio } from "../../hooks/usePortfolio";
 
@@ -103,25 +104,34 @@ export const SliderComponent = () => {
 
   return (
     <SliderComponentGlobalContainer>
-      <h1>{isPortuguese ? "Projetos" : "Projects"}</h1>
-      <p className="projects-intro">
-        {isPortuguese
-          ? "Ideias que saíram do papel, da interface ao funcionamento."
-          : "Ideas brought to life, from interface to implementation."}
-      </p>
+      <div className="projects-heading">
+        <div className="projects-heading-inner">
+          <div className="projects-heading-copy">
+            <span className="projects-heading-kicker">{isPortuguese ? "PORTFÓLIO · TRABALHOS SELECIONADOS" : "PORTFOLIO · SELECTED WORK"}</span>
+            <h1>{isPortuguese ? "Projetos" : "Projects"}<span className="projects-heading-period">.</span></h1>
+          </div>
+          <span className="projects-heading-count"><strong>{String(projects.length).padStart(2, "0")}</strong><span>{isPortuguese ? "projetos" : "projects"}</span></span>
+        </div>
+      </div>
+      <div className="projects-copy">
+        <span className="projects-kicker">{isPortuguese ? "DO CONCEITO À EXPERIÊNCIA" : "FROM CONCEPT TO EXPERIENCE"}</span>
+        <p className="projects-intro">
+          {isPortuguese ? <><span>Ideias que saíram do papel,</span><span>da interface ao funcionamento.</span></> : <><span>Ideas brought to life,</span><span>from interface to implementation.</span></>}
+        </p>
+      </div>
       <SliderAndTextComponent>
         <SliderComponentContainer>
           <Swiper
             modules={[Navigation, Pagination, A11y]}
-            spaceBetween={24}
+            spaceBetween={20}
             slidesPerView={1}
-            navigation
             pagination={{ clickable: true }}
             breakpoints={{
-              640: { slidesPerView: 1.25, spaceBetween: 24 },
-              900: { slidesPerView: 2, spaceBetween: 28 },
-              1250: { slidesPerView: 2.5, spaceBetween: 32 },
+              640: { slidesPerView: 1.25, spaceBetween: 20 },
+              900: { slidesPerView: 2, spaceBetween: 24 },
+              1250: { slidesPerView: 2.25, spaceBetween: 28 },
             }}
+            navigation={{ prevEl: ".projects-swiper-prev", nextEl: ".projects-swiper-next" }}
           >
             {projects.map((project) => (
               <SwiperSlide key={project.name}>
@@ -135,7 +145,8 @@ export const SliderComponent = () => {
                     <h2>{project.name}</h2>
                     <p>{isPortuguese ? project.descriptionPt : project.descriptionEn}</p>
                     <ProjectTags aria-label={isPortuguese ? "Tecnologias" : "Technologies"}>
-                      {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+                      {project.technologies.slice(0, 6).map((technology) => <span key={technology}>{technology}</span>)}
+                      {project.technologies.length > 6 && <span className="technology-more">+{project.technologies.length - 6}</span>}
                     </ProjectTags>
                     <ProjectActions>
                       {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">{isPortuguese ? "Ver projeto" : "Live demo"}<span aria-hidden="true">↗</span></a>}
@@ -146,6 +157,10 @@ export const SliderComponent = () => {
               </SwiperSlide>
             ))}
           </Swiper>
+          <SliderControls aria-label={isPortuguese ? "Navegação dos projetos" : "Project navigation"}>
+            <button className="projects-swiper-prev" type="button" aria-label={isPortuguese ? "Projeto anterior" : "Previous project"}><CaretLeft size={23} weight="bold" /></button>
+            <button className="projects-swiper-next" type="button" aria-label={isPortuguese ? "Próximo projeto" : "Next project"}><CaretRight size={23} weight="bold" /></button>
+          </SliderControls>
         </SliderComponentContainer>
       </SliderAndTextComponent>
     </SliderComponentGlobalContainer>
