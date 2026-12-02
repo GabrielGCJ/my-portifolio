@@ -40,6 +40,7 @@ const projects: Project[] = [
     descriptionPt: "Aplicação para organizar as finanças pessoais em um só lugar. Reúne dashboard, gestão de receitas e despesas, categorias, orçamentos e relatórios com comparativos por período, gráficos e detalhamento de movimentações.",
     descriptionEn: "An application for managing personal finances in one place. It brings together a dashboard, income and expense management, categories, budgets, and reports with period comparisons, charts, and transaction details.",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts", "date-fns", "Zod", "React Hook Form", "React Router", "Vitest"],
+    demo: "https://finance-flow-demo.surge.sh/",
     repository: "https://github.com/GabrielGCJ/finance-flow",
   },
   {
@@ -50,6 +51,7 @@ const projects: Project[] = [
     descriptionPt: "Site de hamburgueria com cardápio de lanches, acompanhamentos e bebidas. O carrinho permite adicionar produtos, ajustar quantidades e acompanhar o subtotal, mantendo o pedido salvo no navegador.",
     descriptionEn: "A burger restaurant website with a menu of burgers, sides, and drinks. Its cart lets customers add products, adjust quantities, and track the subtotal, with the order saved in the browser.",
     technologies: ["React", "TypeScript", "Vite", "CSS"],
+    demo: "https://don-burguer-demo.surge.sh/",
     repository: "https://github.com/GabrielGCJ/don_burguer",
     featured: true,
   },
